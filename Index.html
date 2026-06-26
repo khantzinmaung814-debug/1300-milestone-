@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>1300 Days ❤️</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:sans-serif;
+background:url(https://ibb.co/8LX9sz6D) center/cover;
+overflow:hidden;
+}
+
+
+.box{
+background:rgba(255,255,255,0.88);
+padding:25px;
+border-radius:25px;
+text-align:center;
+max-width:370px;
+}
+
+
+h1{
+color:#ff4d6d;
+}
+
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:18px;
+}
+
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+
+#no{
+background:#555;
+color:white;
+position:absolute;
+}
+
+
+#message{
+display:none;
+line-height:1.6;
+}
+
+
+.heart{
+position:absolute;
+color:red;
+font-size:25px;
+animation:fall 5s linear infinite;
+}
+
+
+@keyframes fall{
+
+0%{
+transform:translateY(-10vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<audio autoplay loop>
+
+<source src="YOUR_MUSIC.mp3">
+
+</audio>
+
+
+<div class="box">
+
+
+<h1>Will you forgive me? ❤️</h1>
+
+
+<h2>
+Together for <span id="days">1300</span> Days ❤️
+</h2>
+
+
+<button id="yes" onclick="showMessage()">
+Yes ❤️
+</button>
+
+
+<button id="no" onmouseover="runAway()">
+No 😭
+</button>
+
+
+<p id="message"></p>
+
+
+</div>
+
+
+
+<script>
+
+
+let text = `I'm truly sorry for making it seem like I didn't care about our 1300-day milestone. That was never my intention.
+
+I know this day means a lot to you, and it should have meant just as much to me. I'm sorry for not showing the excitement and appreciation you deserved.
+
+These 1300 days with you are incredibly special to me, and I'm grateful for every single moment we've shared.
+
+I hate that my actions made you feel otherwise. Please forgive me.
+
+I promise I'll do better at showing you how much you mean to me and how much I value every milestone we reach together. ❤️`;
+
+
+let i=0;
+
+
+function showMessage(){
+
+document.getElementById("message").style.display="block";
+
+typeWriter();
+
+}
+
+
+function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById("message").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,35);
+
+}
+
+}
+
+
+
+function runAway(){
+
+let x=Math.random()*80;
+let y=Math.random()*80;
+
+let no=document.getElementById("no");
+
+no.style.left=x+"%";
+no.style.top=y+"%";
+
+}
+
+
+
+
+function hearts(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+
+setTimeout(()=>{
+
+heart.remove();
+
+},5000);
+
+
+}
+
+
+setInterval(hearts,300);
+
+
+
+</script>
+
+
+</body>
+</html>
